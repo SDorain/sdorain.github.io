@@ -11,11 +11,13 @@ timezone: Asia/Shanghai
 
 # ---- 主题 ----
 theme: minima
+
+# 顶部导航显示的页面（minima 读的是顶层 header_pages）
+header_pages:
+  - about.md
+
 minima:
   date_format: "%Y-%m-%d"
-  # 顶部导航显示的页面
-  header_pages:
-    - about.md
 
 # ---- 构建设置 ----
 markdown: kramdown
