@@ -1,63 +1,50 @@
-[Hux Blog](https://huangxuan.me)
-================================
+# Dorain's blog
 
-> I never expected this to become popular.
+基于 **Jekyll + Minima** 的博客，通过 GitHub Actions 自动构建并部署到 GitHub Pages。
 
-![](http://huangxuan.me/img/blog-desktop.jpg)
+- 站点地址：<https://sdorain.github.io>
+- 主题：[minima](https://github.com/jekyll/minima)（Jekyll 官方默认主题）
 
+## 写新文章
 
-[User Manual 👉](_doc/Manual.md)
---------------------------------------------------
+在 `_posts/` 目录下新建 Markdown 文件，**文件名必须是** `YYYY-MM-DD-标题.md`，例如：
 
-### Getting Started
-
-1. You will need [Ruby](https://www.ruby-lang.org/en/) and [Bundler](https://bundler.io/) to use [Jekyll](https://jekyllrb.com/). Following [Using Jekyll with Bundler](https://jekyllrb.com/tutorials/using-jekyll-with-bundler/) to fullfill the enviromental requirement.
-
-2. Installed dependencies in the `Gemfile`:
-
-```sh
-$ bundle install 
+```
+_posts/2026-11-28-hello-world.md
 ```
 
-3. Serve the website (`localhost:4000` by default):
+文件开头需要 front matter：
 
-```sh
-$ bundle exec jekyll serve  # alternatively, npm start
+```yaml
+---
+layout: post
+title: "文章标题"
+date: 2026-11-28 20:30:00 +0800
+categories: 随笔
+---
 ```
 
-### Development (Build From Source)
+正文用 Markdown 写即可。
 
-To modify the theme, you will need [Grunt](https://gruntjs.com/). There are numbers of tasks you can find in the `Gruntfile.js`, includes minifing JavaScript, compiling `.less` to `.css`, adding banners to keep the Apache 2.0 license intact, watching for changes, etc. 
+## 部署
 
-Yes, they were inherited and are extremely old-fashioned. There is no modularization and transpilation, etc.
+push 到 `master` 分支后，GitHub Actions（`.github/workflows/jekyll.yml`）会自动：
 
-Critical Jekyll-related code are located in `_include/` and `_layouts/`. Most of them are [Liquid](https://github.com/Shopify/liquid/wiki) templates.
+1. 安装 Ruby 与依赖
+2. 执行 `bundle exec jekyll build`
+3. 把产物部署到 GitHub Pages
 
-This theme uses the default code syntax highlighter of jekyll, [Rouge](http://rouge.jneen.net/), which is compatible with Pygments theme so just pick any pygments theme css (e.g. from [here](http://jwarby.github.io/jekyll-pygments-themes/languages/javascript.html) and replace the content of `highlight.less`.
+通常 1 分钟内生效。
 
+## 目录说明
 
-### Interesting to know more? Checkout the [full user manual](_doc/Manual.md)!
+| 路径 | 作用 |
+|---|---|
+| `_config.yml` | 站点配置（标题、邮箱、插件等） |
+| `_posts/` | 文章目录 |
+| `index.md` | 首页 |
+| `about.md` | 关于页 |
+| `404.html` | 404 页面 |
+| `.github/workflows/jekyll.yml` | 自动构建部署流水线 |
 
-
-Other Resources
----------------
-
-Ports
-- [**Hexo**](https://github.com/Kaijun/hexo-theme-huxblog) by @kaijun
-- [**React-SSR**](https://github.com/LucasIcarus/huxpro.github.io/tree/ssr) by @LucasIcarus
-
-[Starter/Boilerplate](https://github.com/huxpro/huxblog-boilerplate)
-- Out of date. Helps wanted for updating it on par with the main repo
-
-Translation
-- [🇨🇳  中文文档（有点过时）](https://github.com/Huxpro/huxpro.github.io/blob/master/_doc/README.zh.md)
-
-
-License
--------
-
-Apache License 2.0.
-Copyright (c) 2015-present Huxpro
-
-Hux Blog is derived from [Clean Blog Jekyll Theme (MIT License)](https://github.com/BlackrockDigital/startbootstrap-clean-blog-jekyll/)
-Copyright (c) 2013-2016 Blackrock Digital LLC.
+主题文件来自 `minima` gem，无需在仓库中维护；如需自定义，可在仓库根目录建立 `_layouts/`、`_includes/` 或 `assets/main.scss` 覆盖。

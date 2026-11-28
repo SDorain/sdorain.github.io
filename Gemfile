@@ -1,7 +1,12 @@
-source 'https://rubygems.org'
-gem 'jekyll-paginate'
+source "https://rubygems.org"
 
-gem "jekyll", "~> 4.0"
-gem "rake"
+# Jekyll 本体
+gem "jekyll", "~> 4.3"
 
-gem "webrick", "~> 1.7"
+# 干净的默认主题
+gem "minima", "~> 2.5"
+
+group :jekyll_plugins do
+  gem "jekyll-feed", "~> 0.17"
+  gem "jekyll-seo-tag", "~> 2.8"
+end
