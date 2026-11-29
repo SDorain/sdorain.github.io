@@ -1,0 +1,27 @@
+title:              Clean Blog 预览
+email:              doraingray1016@gmail.com
+description:        顶部大图 + 卡片式文章列表
+author:             Dorain
+baseurl:            "/clean-blog"
+url:                "https://sdorain.github.io"
+
+# 社交
+twitter_username:
+github_username:    SDorain
+facebook_username:
+instagram_username:
+linkedin_username:
+
+# 留空则不注入统计脚本
+google_analytics:
+
+markdown:           kramdown
+highlighter:        rouge
+paginate:           5
+
+theme: jekyll-theme-clean-blog
+
+plugins:
+  - jekyll-feed
+  - jekyll-paginate
+  - jekyll-sitemap

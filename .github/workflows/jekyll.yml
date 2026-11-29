@@ -43,9 +43,16 @@ jobs:
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v5
-      - name: Build with Jekyll
-        # Outputs to the './_site' directory by default
-        run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
+      - name: Build comparison landing page
+        run: |
+          mkdir -p _site
+          cp preview/landing.html _site/index.html
+      - name: Build Clean Blog preview
+        run: bundle exec jekyll build --source preview/clean-blog --destination "$GITHUB_WORKSPACE/_site/clean-blog"
+        env:
+          JEKYLL_ENV: production
+      - name: Build Chirpy preview
+        run: bundle exec jekyll build --source preview/chirpy --destination "$GITHUB_WORKSPACE/_site/chirpy"
         env:
           JEKYLL_ENV: production
       - name: Upload artifact
