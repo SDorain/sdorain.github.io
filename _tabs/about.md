@@ -3,8 +3,15 @@ icon: fas fa-info-circle
 order: 4
 ---
 
-这是我用 Chirpy 主题搭建的预览页面。
+## 关于我
 
-它的特点是：左侧固定侧边栏（头像、导航、社交图标），文章页带右侧目录（TOC），支持亮/暗色切换，还有分类、标签、归档三个独立页面。
+这里是 Dorain 的博客，记录技术笔记与日常思考。
 
-如果你喜欢「功能齐全的技术博客」，就选它。
+## 联系方式
+
+- 邮箱：<doraingray1016@gmail.com>
+- GitHub：<https://github.com/SDorain>
+
+## 关于这个站
+
+用 Jekyll + [Chirpy](https://github.com/cotes2020/jekyll-theme-chirpy) 搭建，部署在 GitHub Pages。
