@@ -9,7 +9,7 @@ description: >-
   暗色模式、站内搜索、标签与归档、阅读进度、代码高亮一应俱全。
 
 url: "https://sdorain.github.io"
-baseurl: "/chirpy"
+baseurl: ""
 
 github:
   username: SDorain

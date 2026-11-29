@@ -11,6 +11,5 @@ group :jekyll_plugins do
   gem "jekyll-include-cache", "~> 0.2"
 end
 
-# 两个候选主题，用于并行预览对比
-gem "jekyll-theme-clean-blog", "~> 4.0"
+# Chirpy 主题
 gem "jekyll-theme-chirpy", "~> 7.6"
